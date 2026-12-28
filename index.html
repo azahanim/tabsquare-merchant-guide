@@ -191,7 +191,6 @@ function draw(){
   
   const own=d.flow&&d.flow[L]&&d.flow[L].length?d.flow[L]:(FLOWS[d.id]?FLOWS[d.id][L].split(' → '):[]);
   if(own.length&&!d.img&&!d.video[L]){const f=el('div','','flow');own.forEach(x=>f.append(el('span',x)));vis.append(f)}
-  if(d.img){const i=el('img');i.src=d.img;i.alt=d.shot;i.loading='lazy';vis.append(i)}
   d.s[L].forEach(s=>ol.append(linked(el('li'),s)));
   text.append(ol);
   if(d.c[L])text.append(linked(el('div','','note'),d.c[L]));
