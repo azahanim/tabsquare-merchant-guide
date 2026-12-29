@@ -130,7 +130,9 @@ function media(a,d,u){
 
  // Image button
  if(img){
-  const b=el('button','▧ '+u.image,'btn');
+  const b=el('button','','btn');
+  b.innerHTML=ICON_IMAGE;
+  b.append(u.image);
   const box=el('div');
   b.type='button';
   b.onclick=()=>{
@@ -175,6 +177,7 @@ function media(a,d,u){
 }
 
 const pad=n=>String(n).padStart(2,'0');
+const ICON_IMAGE='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="vertical-align:-4px;margin-right:6px"><rect x="7" y="4" width="15" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="11" cy="8" r="1.6"/><path d="M7.5 15.5l4-4.5 2 2 3.5-4.5 4.5 5.5v1.5z"/><path d="M3 8v8.5q0 2.5 2.5 3L17 21.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 // which dropdowns the reader has opened (kept when the language changes)
 const OPEN=new Set();
 // Short Title from the sheet; falls back to the full title if the cell is empty
